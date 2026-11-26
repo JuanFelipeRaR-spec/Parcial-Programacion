@@ -6,12 +6,12 @@ import com.paquelibre.modelo.Envio;
 public class EstadoEnRuta implements EstadoEnvio {
     @Override
     public String getNombre() {
-        return "EnRuta";
+        return "EN_RUTA";
     }
 
     @Override
     public void pasarAEnRuta(Envio envio) throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("El envío ya se encuentra en estado EnRuta.");
+        throw new TransicionInvalidaException("El envío ya se encuentra en estado EN_RUTA.");
     }
 
     @Override
@@ -25,8 +25,8 @@ public class EstadoEnRuta implements EstadoEnvio {
     }
 
     @Override
-    public void corregirDatos(Envio envio, double nuevoPeso, double nuevoLargo, double nuevoAncho, double nuevoAlto)
+    public void corregirPesoYDimensiones(Envio envio, double pesoReal, double largo, double ancho, double alto)
             throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("No se pueden corregir peso ni dimensiones cuando el envío está EnRuta.");
+        throw new TransicionInvalidaException("No se pueden corregir peso ni dimensiones cuando el envío está EN_RUTA.");
     }
 }

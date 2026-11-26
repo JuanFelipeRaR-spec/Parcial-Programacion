@@ -6,27 +6,27 @@ import com.paquelibre.modelo.Envio;
 public class EstadoEntregado implements EstadoEnvio {
     @Override
     public String getNombre() {
-        return "Entregado";
+        return "ENTREGADO";
     }
 
     @Override
     public void pasarAEnRuta(Envio envio) throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("El envío ya está Entregado (estado final) y no acepta cambios.");
+        throw new TransicionInvalidaException("El envío ya está ENTREGADO (estado final) y no acepta cambios.");
     }
 
     @Override
     public void pasarAEntregado(Envio envio) throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("El envío ya está Entregado.");
+        throw new TransicionInvalidaException("El envío ya está ENTREGADO.");
     }
 
     @Override
     public void pasarADevuelto(Envio envio) throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("El envío ya está Entregado (estado final) y no puede devolverse.");
+        throw new TransicionInvalidaException("El envío ya está ENTREGADO (estado final) y no puede devolverse.");
     }
 
     @Override
-    public void corregirDatos(Envio envio, double nuevoPeso, double nuevoLargo, double nuevoAncho, double nuevoAlto)
+    public void corregirPesoYDimensiones(Envio envio, double pesoReal, double largo, double ancho, double alto)
             throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("No se pueden corregir datos de un envío Entregado.");
+        throw new TransicionInvalidaException("No se pueden modificar datos de un envío ENTREGADO.");
     }
 }

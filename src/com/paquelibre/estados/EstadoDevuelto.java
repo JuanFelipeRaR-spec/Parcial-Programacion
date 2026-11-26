@@ -6,27 +6,27 @@ import com.paquelibre.modelo.Envio;
 public class EstadoDevuelto implements EstadoEnvio {
     @Override
     public String getNombre() {
-        return "Devuelto";
+        return "DEVUELTO";
     }
 
     @Override
     public void pasarAEnRuta(Envio envio) throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("El envío está Devuelto (estado final) y no acepta cambios.");
+        throw new TransicionInvalidaException("El envío está DEVUELTO (estado final) y no acepta cambios.");
     }
 
     @Override
     public void pasarAEntregado(Envio envio) throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("Un envío Devuelto (estado final) no puede pasar a Entregado.");
+        throw new TransicionInvalidaException("Un envío DEVUELTO (estado final) no puede pasar a ENTREGADO.");
     }
 
     @Override
     public void pasarADevuelto(Envio envio) throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("El envío ya está Devuelto.");
+        throw new TransicionInvalidaException("El envío ya está DEVUELTO.");
     }
 
     @Override
-    public void corregirDatos(Envio envio, double nuevoPeso, double nuevoLargo, double nuevoAncho, double nuevoAlto)
+    public void corregirPesoYDimensiones(Envio envio, double pesoReal, double largo, double ancho, double alto)
             throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("No se pueden corregir datos de un envío Devuelto.");
+        throw new TransicionInvalidaException("No se pueden corregir datos de un envío DEVUELTO.");
     }
 }
